@@ -12,6 +12,21 @@
 #    nas/env/leave.env 에만 있고 어디에도 찍지 않았다.
 #
 # 두 번 돌려도 안전하다 — 이미 있으면 주소·이름만 최신으로 맞춘다(UPSERT).
+#
+# ── 🔴 2026-12-02, 이름이 「DSS 휴가 관리」 → 「DSS 휴가/외근 관리」 로 바뀌었다 ──
+# 🔴 **이 파일을 고쳐도 운영 DB 는 안 바뀐다.** 메뉴바·앱 런처에 뜨는 이름은 코드가
+#    아니라 포털 DB 의 `clients.name` 에서 나온다. 그 값은 이 스크립트를 **NAS 에서
+#    다시 돌려야**(또는 아래 UPDATE 한 줄을 쳐야) 바뀐다. 배포하는 사람이 따로 한다.
+#
+#    🔵 이름 한 칸만 바꾸는 날에는 아래 UPDATE 가 낫다. 이 스크립트를 통째로 다시
+#       돌리면 UPSERT 가 주소·아이콘·차례·`requires_grant`·`available_roles` 까지
+#       **이 파일의 값으로 되돌린다** — 그 사이 포털 화면에서 누가 고친 것이 있으면
+#       말없이 사라진다. 이름만 고치는 문장:
+#
+#         docker exec -i dss-pg-auth sh -c 'psql -U "$POSTGRES_USER" -d dss_auth' <<'SQL'
+#         update clients set name = 'DSS 휴가/외근 관리', updated_at = now()
+#         where client_id = 'dss-leave';
+#         SQL
 
 set -u
 DOCKER=/usr/local/bin/docker
@@ -37,7 +52,7 @@ insert into clients (
   backchannel_logout_uri
 ) values (
   'dss-leave',
-  'DSS 휴가 관리',
+  'DSS 휴가/외근 관리',
   '휴가 신청 · 결재 · 남은 연차',
   '$HASH',
   array['https://leave.dss21.co.kr/api/auth/sso/callback'],
