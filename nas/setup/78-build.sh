@@ -77,7 +77,7 @@
 #         test 줄에 **경로를 나열**한다).
 #   ② 🔵 **「재고 도구 이미지 안 .sql 28장」을 세는 자리가 이 파일에는 없다.**
 #      그 수는 **굽는 이미지**에서만 셀 수 있고 이번엔 그 이미지를 안 굽는다.
-#      🔵 다만 **74-deploy.sh 의 2-ㄷ-2 는 그 절을 그대로 들고 있다** — 운영의
+#      🔵 다만 **78-deploy.sh 의 2-ㄷ-2 는 그 절을 그대로 들고 있다** — 운영의
 #         compose 가 가리키는 **어제 올린 도구 이미지**를 열어 28장을 센다(뒷걸음).
 #   ③ 🔵 **괄호가 든 경로가 이번 범위에 0장이다**(73번은 1장). **대괄호는 3장**이다.
 #      🔴 **그 셈을 빼지 않았다** — 67번이 0 이었는데 안 빼서 68번의 [id] 를 잡았다.
@@ -123,7 +123,7 @@
 #      저장소 .sql **135장** · journal idx **135**(마지막 **0134**) · **0135 는 없다** ·
 #      이번 범위의 drizzle/ 변경 **3줄**(0134_moaning_chimera.sql ·
 #      meta/0134_snapshot.json · meta/_journal.json).
-#      🔴 그래서 **묶음을 만들고** 74-deploy.sh 에는 **--migrate 가 되살아난다**
+#      🔴 그래서 **묶음을 만들고** 78-deploy.sh 에는 **--migrate 가 되살아난다**
 #         (73번에는 그 자리가 --tools 였다).
 #      🔴 A/S 는 .sql 이 **볼륨**에서 돈다(/volume1/dss/as-migrations) — 도구 이미지
 #         안은 **0장**이어야 한다(5절이 값으로 잰다). **묶음을 안 보내면 적용이 0건으로
@@ -246,7 +246,7 @@
 #      명령 분류기가 그 둘을 막으므로, **사람이 이 파일을 돌려야** 한다.
 #      이 파일을 쓴 쪽은 **한 번도 굽지 않았다** — 재기만 했다.
 #
-# ── 이번에 굽는 것 — **이미지 둘 + 묶음 하나** ───────────────────────
+# ── 이번에 굽는 것 — **이미지 둘** (🔵 묶음 없음) ────────────────────
 #     ① A/S 앱    dss-as:6.4            → dss-as:6.5              커밋 4
 #     ② A/S 도구  dss-as-tools:31       → dss-as-tools:32         🔴 --target tools
 #     ③ 🔴🔴 **묶음** as-migrations.tar.gz (**135장**) → setup/incoming/
@@ -256,7 +256,7 @@
 #      조용히** 끝나고 겉으로는 성공으로 보인다(31·39번이 겪었다).
 #   🔴🔴 **incoming 에 2026-11-25 의 옛 묶음이 아직 남아 있다**(71번이 보낸 **134장**짜리 ·
 #      **2,680,441바이트** · md5 **8b7e8be4822e78094fa4441b5804df78**).
-#      🔴 **이번 묶음은 그것보다 커야 하고 md5 가 달라야 한다** — 4-ㅁ 과 74-deploy.sh 의
+#      🔴 **이번 묶음은 그것보다 커야 하고 md5 가 달라야 한다** — 4-ㅁ 과 78-deploy.sh 의
 #         3-ㄴ 이 **그 값을 들고 있다가 같으면 ✗ 를 낸다.** 「보냈다」고 착각하는 일을
 #         **지문으로** 가른다(쉰여섯째·쉰일곱째가 **두 판 연속** 옛 묶음을 보냈다).
 #   🔴 **나머지 여덟 집은 안 굽는다** — 이번 범위에 한 줄도 없다. 🔵 **재고관리도 그
@@ -507,11 +507,11 @@ AS_LAST_MIG=0135
 #   🔵 **두 쪽을 같은 줄에서 센다** — ADD VALUE 는 1 이상, ADD COLUMN 은 **0** 이어야 한다.
 AS_ADDVALUE_WANT=0
 AS_ADDCOL_WANT=0
-#   🔴 그 값이 들어갈 enum 의 이름과 자리 — 74-deploy.sh 가 DB 에서 같은 것을 센다.
+#   🔴 그 값이 들어갈 enum 의 이름과 자리 — 78-deploy.sh 가 DB 에서 같은 것을 센다.
 AS_ENUM_NAME=domestic_order_quotes
 AS_ENUM_VALUE=domestic_order_quotes
 AS_ENUM_BEFORE=domestic_orders
-# 🔵 **운영이 지금 들고 있어야 하는 수** — 개발 PC 에서는 못 잰다. 74-deploy.sh 가
+# 🔵 **운영이 지금 들고 있어야 하는 수** — 개발 PC 에서는 못 잰다. 78-deploy.sh 가
 #    DB 에 물어 확인하고, **바뀌었으면 거기서 멈춘다.** 여기서는 찍어 두기만 한다.
 PROD_MIGS_NOTE='A/S 136 그대로 · 재고 28 · 휴가 5 · 포털 11 · 계측기 3 — **DB 는 한 글자도 안 바뀐다**'
 
@@ -850,11 +850,11 @@ AS_LAST_MIG=0135
 #   🔵 **두 쪽을 같은 줄에서 센다** — ADD VALUE 는 1 이상, ADD COLUMN 은 **0** 이어야 한다.
 AS_ADDVALUE_WANT=0
 AS_ADDCOL_WANT=0
-#   🔴 그 값이 들어갈 enum 의 이름과 자리 — 74-deploy.sh 가 DB 에서 같은 것을 센다.
+#   🔴 그 값이 들어갈 enum 의 이름과 자리 — 78-deploy.sh 가 DB 에서 같은 것을 센다.
 AS_ENUM_NAME=domestic_order_quotes
 AS_ENUM_VALUE=domestic_order_quotes
 AS_ENUM_BEFORE=domestic_orders
-# 🔵 **운영이 지금 들고 있어야 하는 수** — 개발 PC 에서는 못 잰다. 74-deploy.sh 가
+# 🔵 **운영이 지금 들고 있어야 하는 수** — 개발 PC 에서는 못 잰다. 78-deploy.sh 가
 #    DB 에 물어 확인하고, **바뀌었으면 거기서 멈춘다.** 여기서는 찍어 두기만 한다.
 PROD_MIGS_NOTE='A/S 136 그대로 · 재고 28 · 휴가 5 · 포털 11 · 계측기 3 — **DB 는 한 글자도 안 바뀐다**'
 
@@ -1292,7 +1292,7 @@ printf '%s\n' "═════════════════════�
 printf '%s\n' " 74-build.sh — 일흔째 배포 · 이미지 굽기 ($MODE)"
 printf '%s\n' "   저장소 뿌리 : $DEV"
 printf '%s\n' "   산출물 자리 : $OUT"
-printf '%s\n' "   굽는 것     : 이미지 $HOWMANY (A/S 앱·도구) · 🔴🔴 **묶음 하나**(135장)"
+printf '%s\n' "   굽는 것     : 이미지 $HOWMANY (A/S 앱·도구) · 🔵 **묶음 없음**(마이그레이션 0건)"
 printf '%s\n' "   마이그레이션: 🔴🔴 **1건** (A/S $AS_SQL_WAS → $AS_SQL_WANT 장 · 0134 · enum 에 DATA)"
 printf '%s\n' "   서브모듈    : 🔴🔴 **움직인다** (dss-core ${AS_CORE_PREV_PIN:0:8} → ${AS_CORE_PIN:0:8} · dss-ui 는 그대로)"
 printf '%s\n' "   🔴 **묶음을 빠뜨리면 적용이 0건으로 조용히 끝난다** — A/S 는 볼륨에서 돈다"
@@ -1876,7 +1876,7 @@ say "A/S 범위의 drizzle/ 변경 ${dn:-?}줄 (기대 $AS_DRIZZLE_DIFF_WANT)"
 git -C "$ASD" diff --name-only "$(repo_base as)..main" -- drizzle 2>/dev/null | sed 's/^/        /'
 if [ "${dn:-x}" = "$AS_DRIZZLE_DIFF_WANT" ]; then
   ok "A/S 범위가 drizzle/ 을 **${AS_DRIZZLE_DIFF_WANT}줄 건드렸다** — 🔴 **올릴 마이그레이션이 1건 있다**"
-  say "      🔴 그래서 74-deploy.sh 에는 **--migrate 모드가 되살아나 있습니다**(73번엔 없었습니다)."
+  say "      🔴 그래서 78-deploy.sh 에는 **--migrate 모드가 되살아나 있습니다**(73번엔 없었습니다)."
   say "      🔴 그리고 이 파일이 **묶음 as-migrations.tar.gz 를 만듭니다** — A/S 는"
   say "         마이그레이션이 **볼륨**에서 돌아 이미지로는 안 갑니다."
 else
@@ -1981,7 +1981,7 @@ if [ "$AVSUM" = "$AS_ADDVALUE_WANT" ] && [ "$ACSUM" = "$AS_ADDCOL_WANT" ]; then
   ok "ADD VALUE 가 ${AS_ADDVALUE_WANT}개이고 ADD COLUMN 은 ${AS_ADDCOL_WANT}개다 (이 판은 **칸을 안 더한다**)"
 else
   note "ADD VALUE ${AVSUM} · ADD COLUMN ${ACSUM} 이다 — $AS_ADDVALUE_WANT · $AS_ADDCOL_WANT 를 기대했다. **사람이 보세요**"
-  say "      🔵 ADD COLUMN 이 1 이상이면 **칸이 함께 생기는 판**이라 74-deploy.sh 의"
+  say "      🔵 ADD COLUMN 이 1 이상이면 **칸이 함께 생기는 판**이라 78-deploy.sh 의"
   say "         NEWCOLS 표에 그 칸을 **더해야** 합니다(71번이 그 꼴이었습니다)."
 fi
 
@@ -2032,7 +2032,7 @@ fi
 
 say ""
 say "🔵 **운영이 지금 들고 있어야 하는 수** — $PROD_MIGS_NOTE"
-say "   🔴 **개발 PC 에서는 못 잽니다.** 74-deploy.sh --check 가 DB 에 물어 확인하고,"
+say "   🔴 **개발 PC 에서는 못 잽니다.** 78-deploy.sh --check 가 DB 에 물어 확인하고,"
 say "      어긋나면 **거기서 멈춥니다.** 어긋나면 그것은 **이 배포와 무관한 다른 사고**입니다."
 say "   🔴 A/S 는 마이그레이션이 **볼륨**에서 돕니다(/volume1/dss/as-migrations) —"
 say "      **이미지 안에는 .sql 이 한 장도 없습니다**(5절이 값으로 잽니다). 그래서"
@@ -2040,7 +2040,7 @@ say "      **묶음을 보내 볼륨에 풀어야** $AS_SQL_WAS → $AS_SQL_WANT
 say "   🔴 **옛 폴더(_images-58 … _images-73)의 묶음을 보내지 마세요** — 그것들은"
 say "      128·129·131·132·134장짜리이고, 보내면 **엉뚱한 판이 볼륨을 덮습니다.**"
 say "   🔵 **재고관리는 반대입니다** — 그 집은 .sql 이 **도구 이미지 안**에서 돕니다."
-say "      이번 판은 그 집을 안 구우므로 여기서 셀 자리가 없고, **74-deploy.sh 의"
+say "      이번 판은 그 집을 안 구우므로 여기서 셀 자리가 없고, **78-deploy.sh 의"
 say "      2-ㄷ-2 가 운영의 그 이미지를 열어 28장을 셉니다**(뒷걸음)."
 
 # ══════════════════════════════════════════════════════════════════════
@@ -2132,7 +2132,7 @@ ENDNPM
   || bad "npm 명령 수를 ${NPM_SEEN}집만 봤다"
 say "🔴 **둘 다 strict 로 둔 근거가 위 두 줄입니다** — 라이브러리가 한 개도 안 늘었습니다."
 say "   🔵 A/S 는 명령이 **39개**이고 그 안에 **db:preflight 와 check:* 가 있습니다** —"
-say "      74-deploy.sh 의 --migrate 가 그 집에서 **db:preflight 를 돌려 대기 1건**을"
+say "      78-deploy.sh 의 --migrate 가 그 집에서 **db:preflight 를 돌려 대기 1건**을"
 say "      값으로 받는 까닭입니다. 🔴 명령이 없는 집(재고 17개)에 그것을 부르면"
 say "      **Missing script** 로 멈춥니다(41번의 그 실패)."
 # 🔵 뒷걸음 — 쉰여덟째가 더한 heic2any 가 그대로 있는가(빠지면 아이폰 사진이 다시 막힌다)
@@ -3188,7 +3188,7 @@ ENDTGI
         printf '%s\n' "            여기서 드러납니다."
         printf '%s\n' "         🔵 DATABASE_URL 쪽 답이 기대한 답입니다(바깥에 안 닿았다는 뜻입니다)."
         printf '%s\n' "         🔴 **db:migrate 는 오류를 삼키고 exit 1 만 남기는 성질이 있습니다** —"
-        printf '%s\n' "            그래서 74-deploy.sh 는 --migrate 뒤에 **수를 다시 세어** ${AS_SQL_WANT} 인지 봅니다."
+        printf '%s\n' "            그래서 78-deploy.sh 는 --migrate 뒤에 **수를 다시 세어** ${AS_SQL_WANT} 인지 봅니다."
         ;;
       # 🔵 **inventorytools 가지가 없다** — 재고가 이번 판에 없다(머리말 「왜 없는가」 ①).
       #    🔴 되살릴 때는 **73-build.sh:2742-2822 을 통째로** 가져와라. 거기서 A/S 와
@@ -3396,7 +3396,7 @@ ENDVERIFY
     printf '  ✓ 이미지 안을 %s번 다 쟀다 (표본이 비지 않았다)\n' "$INSIDE_RAN"
   fi
   if [ -n "${TARTABLE:-}" ]; then
-    printf '\n%s\n' "════════ 74-deploy.sh 의 TARS 에 넣을 줄 (tar 에서 다시 쟀습니다) ════════"
+    printf '\n%s\n' "════════ 78-deploy.sh 의 TARS 에 넣을 줄 (tar 에서 다시 쟀습니다) ════════"
     printf '%s' "$TARTABLE"
   fi
   # 🔴 **묶음도 다시 만들지 않는다** — 만들면 md5 가 바뀐다. 있으면 **열어서 재고**
@@ -3408,7 +3408,7 @@ ENDVERIFY
     printf '    as-migrations.tar.gz %s바이트 · md5 %s\n' "${msz:-?}" "${mm5:-?}"
     migtar_inside "$MIGTAR"
     if [ "$MIGCHK_FAIL" != "0" ]; then VFAIL=$((VFAIL + MIGCHK_FAIL)); fi
-    printf '\n%s\n' "════════ 74-deploy.sh 의 묶음 값 둘 (묶음에서 다시 쟀습니다) ════════"
+    printf '\n%s\n' "════════ 78-deploy.sh 의 묶음 값 둘 (묶음에서 다시 쟀습니다) ════════"
     printf '%s\n' "MIGTAR_SIZE=${msz}"
     printf '%s\n' "MIGTAR_MD5=${mm5}"
   else
@@ -3616,7 +3616,7 @@ fi
 #   🔴 쉰세째·쉰네째에 **두 번 연속으로 지문을 못 받았다.** 그래서 **세 자리**에서 찍는다.
 if [ "$BFAIL" != "0" ]; then
   printf '\n%s\n' "🔴🔴🔴 **실패가 있지만 지금까지 만든 산출물의 지문은 아래가 전부입니다**"
-  printf '%s\n' "       (이름|바이트|md5|Config 지문 — 74-deploy.sh 의 TARS 에 넣을 꼴입니다)"
+  printf '%s\n' "       (이름|바이트|md5|Config 지문 — 78-deploy.sh 의 TARS 에 넣을 꼴입니다)"
   if [ -n "${TARTABLE:-}" ]; then printf '%s' "$TARTABLE"
   else printf '%s\n' "       (tar 가 한 줄도 없습니다 — 하나도 안 구워졌다는 뜻입니다.)"; fi
   if [ -n "${MIGLINE:-}" ]; then
@@ -3661,14 +3661,14 @@ for p in "$COREDIR:vendor/dss-core(A/S)" "$UIDIR:vendor/dss-ui(A/S)"; do
 done
 printf '%s\n' "  🔵 **tar 는 이미 구워졌습니다** — 되돌릴지 그대로 둘지는 사람이 정하세요."
 
-# ══ 🔴 74-deploy.sh 에 붙여 넣을 표 ═══════════════════════════════════
-printf '\n%s\n' "════════ 74-deploy.sh 에 붙여 넣을 것 (TARS **두 줄** + 묶음 값 **둘**) ════════"
+# ══ 🔴 78-deploy.sh 에 붙여 넣을 표 ═══════════════════════════════════
+printf '\n%s\n' "════════ 78-deploy.sh 에 붙여 넣을 것 (TARS **두 줄** + 묶음 값 **둘**) ════════"
 printf '%s' "$TARTABLE"
 printf '%s\n' "  🔴 위 **두 줄**로 TARS 를 통째로 갈아 끼웁니다 — 지금은 **비어 있습니다.**"
 printf '%s\n' "  🔴🔴 그리고 **묶음 값 둘**을 아래 그대로 적습니다 (TARS 가 아니라 **따로 있는 변수**입니다):"
 printf '%s\n' "       MIGTAR_SIZE=${msz}"
 printf '%s\n' "       MIGTAR_MD5=${mm5}"
-printf '%s\n' "     🔴 **그 둘을 빠뜨리면** 74-deploy.sh 의 3-ㄴ 이 「지문이 비어 있다」로 ✗ 를"
+printf '%s\n' "     🔴 **그 둘을 빠뜨리면** 78-deploy.sh 의 3-ㄴ 이 「지문이 비어 있다」로 ✗ 를"
 printf '%s\n' "        내고 --migrate 가 멈춥니다(쉰세째가 그 꼴로 데였습니다)."
 printf '%s\n' "  🔴 **NAS 에서 재서 채우지 마세요** — 자기가 잰 값으로 자기를 재면 영영 통과합니다."
 printf '%s\n' "  🔵 그리고 위 **두 줄의 바이트를 README 에 적어 두세요** — 다음 판이 ①번"
@@ -3677,7 +3677,7 @@ printf '\n%s\n' "✅ 둘을 다 굽고 묶음도 만들었습니다. 산출물�
 printf '%s\n' "    $OUT"
 ls -1 "$OUT" 2>/dev/null | sed 's/^/      /'
 printf '\n%s\n' "══════════════════════════════════════════════════════════════"
-printf '%s\n' "🔴 **올리는 차례 — tar 둘 + 묶음 하나**"
+printf '%s\n' "🔴 **올리는 차례 — tar 둘**(🔵 묶음 없음)"
 printf '%s\n' "══════════════════════════════════════════════════════════════"
 printf '%s\n' "  🔴 PowerShell 경로는 **슬래시**로 적습니다. 역슬래시는 bash·scp 가 먹습니다."
 printf '%s\n' "  🔴 **Tee-Object 로 로그를 받지 마세요** — PowerShell 이 UTF-16 으로 써서"
@@ -3686,19 +3686,19 @@ printf '%s\n' "  🔴 **-O 를 빼지 마세요** — DSM 에 sftp 서버가 없
 printf '%s\n' ""
 printf '%s\n' "  ① (개발 PC · PowerShell) **스크립트부터 올린다**"
 printf '%s\n' "       cd \"C:/Users/희만/Desktop/Development/dss-deploy/nas/setup\""
-printf '%s\n' "       scp -O 74-deploy.sh dss-nas:/volume1/dss/setup/"
-printf '%s\n' "       Get-FileHash -Algorithm MD5 74-deploy.sh"
+printf '%s\n' "       scp -O 78-deploy.sh dss-nas:/volume1/dss/setup/"
+printf '%s\n' "       Get-FileHash -Algorithm MD5 78-deploy.sh"
 printf '%s\n' "     🔴 **TARS 두 줄과 MIGTAR_SIZE·MIGTAR_MD5 를 먼저 채운 뒤에 올리세요.**"
 printf '%s\n' "     🔴 **DSM 터미널은 긴 명령을 잘라 먹습니다** — 그래서 NAS 것은 스크립트"
-printf '%s\n' "        파일로 올리고 **md5 를 맞댑니다.** 74-deploy.sh 가 돌 때 제 md5 를"
+printf '%s\n' "        파일로 올리고 **md5 를 맞댑니다.** 78-deploy.sh 가 돌 때 제 md5 를"
 printf '%s\n' "        스스로 찍으니 위 Get-FileHash 값과 **눈으로 맞대세요.**"
 printf '%s\n' ""
 printf '%s\n' "  ② (NAS 터미널(SSH)) 지금 상태를 잰다 — 아직 아무것도 안 바뀐다"
 printf '%s\n' "       sudo -i"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh            ← --check"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh --count    ← 올리기 전 수"
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh            ← --check"
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh --count    ← 올리기 전 수"
 printf '%s\n' ""
-printf '%s\n' "  ③ (개발 PC · PowerShell) **tar 둘과 묶음 하나를 보낸다 — 한 줄에 하나씩**"
+printf '%s\n' "  ③ (개발 PC · PowerShell) **tar 둘을 보낸다 — 한 줄에 하나씩**"
 printf '%s\n' "       cd \"$(printf '%s' "$OUT" | sed 's|^/c/|C:/|')\""
 SCP_SEEN=0
 while IFS= read -r r; do
@@ -3708,42 +3708,38 @@ while IFS= read -r r; do
 done <<ENDSCP
 $(rows_of "$IMAGES")
 ENDSCP
-printf '%s\n' "       scp -O as-migrations.tar.gz dss-nas:/volume1/dss/setup/incoming/"
-printf '%s\n' "     (보낼 tar $SCP_SEEN / $HOWMANY · 🔴 **묶음 1**)"
-printf '%s\n' "     🔴🔴 **묶음은 images/ 가 아니라 setup/incoming/ 으로 갑니다** — 자리가 다릅니다."
-printf '%s\n' "     🔴🔴 **그 폴더에 2026-11-25 의 묶음이 아직 있습니다**(71번이 보낸 134장짜리)."
-printf '%s\n' "        🔵 같은 이름이라 scp 가 **덮어씁니다** — 그래서 보내기만 하면 됩니다."
-printf '%s\n' "        🔴 **안 보내면 옛 것이 그대로 쓰입니다** — 74-deploy.sh 의 3-ㄴ 이"
-printf '%s\n' "           md5 ${OLD_MIGTAR_MD5} 를 들고 있다가 **같으면 ✗** 를 냅니다."
-printf '%s\n' "     🔴 **옛 폴더(_images-58 … _images-73)의 as-migrations.tar.gz 를 보내지 마세요** —"
-printf '%s\n' "        그것들은 128·129·131·132·134장짜리라 **엉뚱한 판이 볼륨을 덮습니다.**"
-printf '%s\n' "        보낼 것은 방금 만든 **${AS_SQL_WANT}장짜리** 하나뿐입니다."
+printf '%s\n' "     (보낼 tar $SCP_SEEN / $HOWMANY · 🔵 **묶음 없음**)"
+printf '%s\n' "     🔵🔵 **이번 판은 묶음을 안 보냅니다** — 올릴 .sql 이 **0건**입니다."
+printf '%s\n' "        🔴 **setup/incoming/ 에 손대지 마세요.** 거기 일흔셋째가 어제 보낸"
+printf '%s\n' "           ${AS_SQL_WANT}장짜리가 있고, **그대로 두는 것이 맞습니다**(이미 적용됐습니다)."
+printf '%s\n' "        🔵 78-deploy.sh 의 place_migs 가 맨 앞 관문에서 **읽기만 하고 돌아섭니다.**"
+printf '%s\n' "     🔴 **옛 폴더(_images-58 … _images-77)의 as-migrations.tar.gz 를 보내지 마세요** —"
+printf '%s\n' "        보낼 묶음이 **아예 없는 판**입니다."
 printf '%s\n' ""
 printf '%s\n' "  ④ (NAS 터미널(SSH)) **들여놓고 → 다시 재고 → DB 를 올리고 → 앱을 갈아 끼운다**"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh --preload"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh            ← 다시 --check"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh --migrate  🔴 **여기서 DB 가 바뀐다** (${AS_SQL_WAS} → ${AS_SQL_WANT})"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh --go       ⏱ 정지 창 (앱 **하나**)"
-printf '%s\n' "       bash /volume1/dss/setup/74-deploy.sh --count    ← 올린 뒤 수"
-printf '%s\n' "     🔴 **--migrate 가 하는 일**: 덤프(dss_as) → compose 사본 → **묶음을 볼륨에"
-printf '%s\n' "        풀고**(${AS_SQL_WAS} → ${AS_SQL_WANT}) → **도구 태그를 갈고** → db:preflight 로 **대기 1건**을"
-printf '%s\n' "        값으로 받고 → db:migrate → **수를 다시 세어 ${AS_SQL_WANT} 인지** 확인하고 →"
-printf '%s\n' "        **enum 에 ${AS_ENUM_VALUE} 가 생겼는지**를 값으로 봅니다."
-printf '%s\n' "     🔴 **--migrate 는 73번의 --tools 자리입니다** — 모드 이름이 다릅니다."
-printf '%s\n' "     🔴 **--migrate 를 건너뛰고 --go 로 가지 마세요** — 새 A/S 앱은 분류 목록에"
-printf '%s\n' "        ${AS_ENUM_VALUE} 를 내놓는데 DB 의 enum 에 그 값이 없으면 **저장이 22P02 로 거절**됩니다."
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh --preload"
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh            ← 다시 --check"
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh --migrate  🔵 **DB 는 안 바뀐다**(도구 태그만 간다)"
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh --go       ⏱ 정지 창 (앱 **하나**)"
+printf '%s\n' "       bash /volume1/dss/setup/78-deploy.sh --count    ← 올린 뒤 수"
+printf '%s\n' "     🔵 **--migrate 가 하는 일**: 덤프(dss_as) → compose 사본 → **볼륨을 읽기만"
+printf '%s\n' "        하고**(${AS_SQL_WANT}장 그대로) → **도구 태그를 갈고** → db:preflight 로 **대기 0건**을"
+printf '%s\n' "        값으로 받고 → db:migrate → **수가 ${AS_SQL_WANT} 그대로인지** 확인하고 →"
+printf '%s\n' "        **표 ${AS_ENUM_VALUE} 가 아직 있는지**를 값으로 봅니다(뒷걸음)."
+printf '%s\n' "     🔴🔴 **0건인데도 --migrate 를 건너뛰지 마세요** — 거기서 **도구 태그를 갑니다.**"
+printf '%s\n' "        🔴 그리고 **이번 판을 값으로 가리는 자리가 그 도구 이미지 하나뿐**입니다 —"
+printf '%s\n' "           품명의 입력만 바뀌어 **앱 번들에는 옛 판과 가릴 글자가 없습니다.**"
 printf '%s\n' ""
-printf '%s\n' "🔴 **되돌리기**: --rollback 은 앱을 옛 태그(dss-as:6.4)로 되돌립니다."
-printf '%s\n' "   🔵 도구는 새 판 그대로 둡니다(39·41~73번과 같은 판단)."
-printf '%s\n' "   🔴🔴 **DB 는 자동으로 안 되돌립니다** — enum 값은 **지울 수 없습니다**(PostgreSQL)."
-printf '%s\n' "      🔵 옛 앱은 그 값을 **쓰지 않으므로** 그대로 두어도 해롭지 않습니다."
-printf '%s\n' "      🔴 다만 **그 사이에 ${AS_ENUM_VALUE} 로 올린 첨부가 있으면** 옛 앱이 모르는 분류로"
-printf '%s\n' "         남습니다 — 되돌리기 전에 **--count 의 ⑳ 을 먼저 보세요.**"
+printf '%s\n' "🔴 **되돌리기**: --rollback 은 앱을 옛 태그(dss-as:6.7)로 되돌립니다."
+printf '%s\n' "   🔵 도구는 새 판 그대로 둡니다(39·41~77번과 같은 판단)."
+printf '%s\n' "   🔵🔵 **이번 판은 되돌리기가 깨끗합니다** — DB 를 한 글자도 안 바꿨으므로"
+printf '%s\n' "      **앱만 옛 태그로 되돌리면 2026-12-03 상태와 똑같아집니다.**"
+printf '%s\n' "      🔴 77번에서는 그렇지 않았습니다(표가 생겨 되돌아가지 않았습니다)."
 printf '%s\n' "────────────────────────────────────────────────────────────"
-printf '\n%s\n' "🔴🔴🔴 **74-deploy.sh 에 넣을 값 (다시 찍습니다 — 여기만 복사해도 됩니다)**"
+printf '\n%s\n' "🔴🔴🔴 **78-deploy.sh 에 넣을 값 (다시 찍습니다 — 여기만 복사해도 됩니다)**"
 printf '%s\n' "── TARS 두 줄"
 printf '%s' "$TARTABLE"
 printf '%s\n' "── 묶음 값 둘 (TARS 가 아니라 **따로 있는 변수**다)"
 printf '%s\n' "MIGTAR_SIZE=${msz}"
 printf '%s\n' "MIGTAR_MD5=${mm5}"
-printf '%s\n' "🔴🔴🔴 위를 74-deploy.sh 에 **그대로** 적은 뒤 scp 하세요."
+printf '%s\n' "🔴🔴🔴 위를 78-deploy.sh 에 **그대로** 적은 뒤 scp 하세요."
