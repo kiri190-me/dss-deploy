@@ -556,8 +556,8 @@ INV_IMG_NEXT=0028
 #      「지문이 비어 있다」로 센다.
 #   🔴 **77번은 여기가 셋이었다**(휴가가 함께 올라갔다). 이번엔 **둘**이다.
 TARS='
-dss-as-6.9.tar|||
-dss-as-tools-36.tar|||
+dss-as-6.9.tar|137171456|983ffefa2dbe9f4978003c94e20695be|sha256:81756ce196da82e44d0f3b43ea6edf4b621f1c6f1ef6a8b9d2085132add4af13
+dss-as-tools-36.tar|227362816|7f0c0286d3dc49599059630abdc44b90|sha256:fe444a243e11f4e9a7592b88243f55c4865433315dbecdd3dc090f6c30be9293
 '
 TARS_WANT=2
 # ══ 🔵 **묶음의 지문 — 이번 판은 묶음이 없다** ═══════════════════════
