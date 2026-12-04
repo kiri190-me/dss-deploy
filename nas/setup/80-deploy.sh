@@ -586,13 +586,18 @@ OLD_MIGTAR_MD5=8dcfdd033a64129716b0f783cb5bad59
 # 🔴🔴 **이 표는 SITES·TOOLS 와 같은 값을 두 벌째 적는 자리다.**
 #    [실측 2026-12-03] 78번 첫 --preload 가 여기서 ✗ 둘로 멈췄다 — SITES·TOOLS·TARS 를
 #    다 고치고 **이 함수만 77번 태그로 남아 있었다.**
+#    🔴🔴 [실측 2026-12-04] **80번이 똑같이 멈췄다** — 같은 빠뜨림이 두 판째다.
+#       위 경고를 적어 두고도 다시 걸렸으니, **경고문으로는 안 막힌다**는 것이 사실로
+#       드러난 셈이다. 🔵 그래도 두 번 다 **compose 전에** 걸렸다 — 이 관문이 값을 했다.
 #    🔵 그래도 **멈춘 것이 맞다**: 모르는 tar 를 넘겨짚어 싣지 않고 compose 도 안
 #       건드렸다. 🔴 **다음 판도 여기를 빠뜨리기 쉽다** — 태그를 바꿀 때는 네 자리를
 #       함께 고쳐라: SITES · TOOLS · TARS · **tar2tag**.
+#       🔵 **베껴 온 직후 여기부터 고쳐라.** 세 표는 값이 한눈에 틀려 보이는데
+#          이 함수는 **그 자체로는 멀쩡해 보여서** 눈에 안 걸린다.
 tar2tag() {
   case "$1" in
-    dss-as-6.9.tar)       printf 'dss-as:6.9' ;;
-    dss-as-tools-36.tar)  printf 'dss-as-tools:36' ;;
+    dss-as-7.0.tar)       printf 'dss-as:7.0' ;;
+    dss-as-tools-37.tar)  printf 'dss-as-tools:37' ;;
   esac
 }
 
@@ -1008,7 +1013,7 @@ case "$MODE" in
 esac
 
 mkdir -p "$D/setup/logs" 2>/dev/null
-LOG="$D/setup/logs/deploy75-$(printf '%s' "$MODE" | tr -d '-')-$STAMP.log"
+LOG="$D/setup/logs/deploy76-$(printf '%s' "$MODE" | tr -d '-')-$STAMP.log"
 exec > >(tee -a "$LOG") 2>&1
 
 PASS=0; FAIL=0; UNK=0
@@ -1115,7 +1120,7 @@ state_of() { # 1 지금 2 옛 3 새
 }
 
 printf '%s\n' "══════════════════════════════════════════════════════════════"
-printf '%s\n' "  80-deploy.sh — 일흔다섯째 배포 ($MODE)"
+printf '%s\n' "  80-deploy.sh — 일흔여섯째 배포 ($MODE)"
 printf '%s\n' "   때      : $(date '+%F %T')"
 printf '%s\n' "   로그    : $LOG"
 printf '%s\n' "   compose : $CF"
@@ -1208,7 +1213,7 @@ say ""
 say "── 1-ㄴ. 🔴 도구 **하나** — **--migrate 가 이 줄을 간다**"
 say "🔵 **77번은 마이그레이션이 1건**이라 db:migrate 를 새 도구로 돌려야 했습니다."
 say "   🔴 **이번 판은 0건입니다** — 그래도 도구를 갑니다. **까닭이 다릅니다:**"
-say "🔵 **src/ 5장이 바뀌었습니다.** 도구 이미지에는 **소스가 글자 그대로** 들어가므로"
+say "🔵 **src/ 20장이 바뀌었습니다.** 도구 이미지에는 **소스가 글자 그대로** 들어가므로"
 say "   그 안을 세면 **옛 소스를 구웠는지**가 값으로 드러납니다(도구 표식 앞 두 줄)."
 say "   🔵 **이번 판은 번들 쪽에도 표식이 있습니다**(한글 리터럴 넷) — 78번은 그것이"
 say "      **0** 이라 도구 쪽이 유일한 자리였습니다. 🔴 **그래도 도구를 안 뺍니다**:"
@@ -1259,7 +1264,7 @@ case "$PHASE" in
         say "   🔴 **이번 판은 그 둘을 DB 로 가를 수 있습니다** — --migrate 를 돌았으면"
         say "      dss_as 가 **${AS_VOL_SQL_WANT}** 이고 표 ${ENUM_VALUE} 가 **있습니다**(2절이 값으로 잽니다)."
         say "      🔵 그래도 「--migrate 직후」와 「--go 뒤 --rollback」은 DB 가 같습니다 —"
-        say "         그 둘을 가르려면 **로그 파일 이름**(deploy75-go-… / deploy75-rollback-…)을 보세요." ;;
+        say "         그 둘을 가르려면 **로그 파일 이름**(deploy76-go-… / deploy76-rollback-…)을 보세요." ;;
   POST) say "--go 까지 돌았습니다. --count 로 뒤의 수를 재세요." ;;
   ODD)  hm "단계가 섞여 있습니다 — 위 표를 사람이 보세요. **막지는 않습니다.**"
         say "      🔵 집이 하나라 섞일 자리가 적습니다 — 앱과 도구가 서로 다른 판인 꼴이"
@@ -4188,7 +4193,7 @@ ENDRB
   printf '%s\n' "   🔴 **1절의 단계는 MID 로 보입니다** — --migrate 만 돌린 상태와 같은 모양입니다."
   printf '%s\n' "      🔵 **DB 로는 그 둘을 못 가릅니다** — 둘 다 dss_as ${AS_VOL_SQL_WANT} 이고 enum 에"
   printf '%s\n' "         ${ENUM_VALUE} 가 있습니다. 가르려면 **로그 파일 이름**"
-  printf '%s\n' "         (deploy75-go-… / deploy75-rollback-…)을 보세요."
+  printf '%s\n' "         (deploy76-go-… / deploy76-rollback-…)을 보세요."
   printf '%s\n' "   🔴🔴 **표 ${ENUM_VALUE} 는 그대로 남습니다** — 지울 수 없습니다(PostgreSQL)."
   printf '%s\n' "      🔵 옛 앱은 그 값을 안 씁니다 — 해롭지 않습니다."
   printf '%s\n' "   🔴 **이미 ${ENUM_VALUE} 로 올린 첨부가 있으면** 옛 앱이 모르는 분류로 남습니다 —"
