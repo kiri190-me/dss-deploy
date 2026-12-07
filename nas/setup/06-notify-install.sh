@@ -41,7 +41,7 @@ DOCKER=/usr/local/bin/docker
 #       옛 태그였어도 **알림은 멀쩡히 새 판으로 돌고 있었다.**
 #    🔴 계측기 도구를 다시 올리는 판에서는 **이 줄도 함께 고쳐라.** 배포본이 이 파일을
 #       안 보므로 아무도 안 알려 준다.
-IMAGE=dss-meters-tools:2
+IMAGE=dss-meters-tools:3
 SRC=$D/setup/notify-daily.sh
 DST=$D/jobs/notify-daily.sh
 STAMP=$(date +%Y%m%d-%H%M%S)
