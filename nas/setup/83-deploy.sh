@@ -326,9 +326,15 @@ LEAVE_NEW_MIGS_WANT=2
 #      dss-leave-0.8 75351040 · dss-leave-tools-5 190366720  (82-deploy.sh 의 TARS)
 #   🔵 **이름만 적고 값 칸은 비워 둔다** — 그래야 3절이 「표가 깨졌다」가 아니라
 #      「지문이 비어 있다」로 센다.
+#   🔵 [채움 2026-12-09 · 83-build.sh --go 의 꼬리말에서 그대로 옮겼다]
+#      첫 --go 가 **tar 까지 다 만든 뒤** 「이미지 안 0005·0006 짝」 검사에서 멈췄는데,
+#      그 ✗ 는 **검사 쪽이 틀린 것**이었다(`set -f` 아래에서 `ls` 글롭을 써서 늘 0).
+#      🔴 그래서 **다시 굽지 않고** 검사를 고친 뒤 `--verify` 로 받았다 — 다시 구우면
+#      지문이 바뀌어 아래 값이 전부 못 쓰게 된다(--go 꼬리말의 경고 그대로다).
+#      `--verify` 결과: ✓ 104 · ✗ 0 · ? 0.
 TARS='
-dss-leave-0.9.tar|||
-dss-leave-tools-6.tar|||
+dss-leave-0.9.tar|75371008|4cc6f193ef3f1945a600ef2fa9f51155|sha256:c97059c5b0e8353cec6e801badd5b63de79f2a8568bc96f7bdf34ab8bddde071
+dss-leave-tools-6.tar|190491136|525144af61d94f6d6a297bcdba0ce8cb|sha256:7cbf95bf81f7961464f0782b35e21362ac57e2fe880f76eab23bd20dc82c99c4
 '
 TARS_WANT=2
 # 🔵 **묶음 지문 둘(MIGTAR_SIZE·MIGTAR_MD5)이 없다** — 82번에는 여기 있었다.

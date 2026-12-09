@@ -2915,11 +2915,20 @@ ENDTMIMG
     fi
     # ── 🔴🔴 **이번 판이 올리는 .sql 두 장이 이미지 안에 있는가** (이 절이 이번에 생겼다)
     #    🔵 위의 「몇 장인가」와 **뜻이 다르다** — 수가 맞아도 **엉뚱한 두 장**일 수 있다.
+    #
+    #    🔴 **`ls` 글롭을 쓰면 안 된다** (2026-12-09 에 첫 `--go` 가 여기서 멈췄다).
+    #       이 파일의 다른 자리들처럼 `set -f` 로 글롭을 끄는데, 그러면 `${T}_*.sql`
+    #       의 `*` 가 **글자 그대로** `ls` 에 넘어가 늘 0 이 된다. 스냅샷 쪽은 글롭이
+    #       없어(`${T}_snapshot.json`) 혼자 1 로 맞게 나왔고, 그래서 「.sql 0개 ·
+    #       스냅샷 1개」라는 **한쪽만 틀린 모양**으로 드러났다.
+    #    🔵 `set -f` 를 빼지 않는다 — 이 목록 바깥의 다른 검사들이 괄호·대괄호가 든
+    #       경로를 넘기고 있어 글롭을 켜면 그쪽이 깨진다(2618줄의 까닭).
+    #    🔵 `find -name` 은 패턴을 **자기가** 풀어서 `set -f` 와 안 부딪힌다.
     NSQL_SEEN=0; NSQL_OK=0
     for t in $LEAVE_NEW_MIGS; do
       NSQL_SEEN=$((NSQL_SEEN+1))
       v=$(dockr run --rm -e T="$t" --entrypoint sh "$TAG" -c \
-        'set -f; a=$(ls /app/drizzle/${T}_*.sql 2>/dev/null | wc -l); b=$(ls /app/drizzle/meta/${T}_snapshot.json 2>/dev/null | wc -l); printf "%s %s\n" "$a" "$b"' 2>/dev/null | tr -d '\r')
+        'set -f; a=$(find /app/drizzle -maxdepth 1 -name "${T}_*.sql" 2>/dev/null | wc -l); b=$(find /app/drizzle/meta -maxdepth 1 -name "${T}_snapshot.json" 2>/dev/null | wc -l); printf "%s %s\n" "$a" "$b"' 2>/dev/null | tr -d '\r')
       na=$(printf '%s' "$v" | awk '{print $1}'); nb=$(printf '%s' "$v" | awk '{print $2}')
       printf '      이미지 안 %s — .sql %s개 · 스냅샷 %s개 (기대 1 · 1)\n' "$t" "${na:-?}" "${nb:-?}"
       if [ "${na:-0}" = "1" ] && [ "${nb:-0}" = "1" ]; then NSQL_OK=$((NSQL_OK+1)); fi
