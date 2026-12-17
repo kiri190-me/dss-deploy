@@ -129,7 +129,7 @@
 #   ④ 🔴 **바뀐 파일이 네 집에 흩어져 있다.** [실측 2026-12-02]
 #      RF이슈 **9**(새 2 · 시험 7) · 휴가 **20**(src 10 · scripts 3 · 새 3 · 괄호 3) ·
 #      포털 **18**(전부 src · 시험 12) · 개선요청 **2**(src 2 · 시험 1)
-#      🔵 **지움은 네 집 다 0** — CHANGED 표의 **지움 칸만 ✗** 를 낸다.
+#      🔵 **지움은 한 집이 0** — CHANGED 표의 **지움 칸만 ✗** 를 낸다.
 #
 #   ⑤ 🔴🔴 **기능 표식이 집마다 갈래가 다르다.**
 #      · RF이슈 — **ASCII**(tripsFeed · TRIPS_FEED_PATH · /api/integration/trips)
@@ -208,7 +208,7 @@
 #     ⑤ 포털 도구   dss-auth-tools:6   → dss-auth-tools:7     🔴 --target tools
 #     ⑥ 개선요청 앱 dss-improvements:0.5 → dss-improvements:0.6  커밋 1
 #     ⑦ 개선요청도구 dss-improvements-tools:2 → dss-improvements-tools:3  🔴 --target tools
-#   🔵 **묶음 없음** — 네 집 다 올릴 .sql 이 0건이고, 셋은 .sql 이 **이미지 안**에서 돈다.
+#   🔵 **묶음 없음** — 한 집이 올릴 .sql 이 0건이고, 셋은 .sql 이 **이미지 안**에서 돈다.
 #   🔴 **나머지 여섯 집은 안 굽는다** — A/S · 재고 · PO · 게시판 · 계측기 ·
 #      통합 승인함은 이번 범위에 한 줄도 없다.
 #
@@ -397,7 +397,7 @@ PORTS_WANT=1
 #      TARS 표가 없던 옛 꼴이고, improvements-tools:2 는 12~29번 시절이다.
 #      🔴 **0 을 적지 마라** — 「차이 무한%」로 **가짜 ✗** 가 난다.
 #      🔵 **이번에 구운 바이트를 README 에 적어 두면 다음 판이 strict 로 올릴 수 있다.**
-#   🔴 나머지 다섯은 strict 다 — [실측] 네 집 다 package-lock.json 이 **한 줄도
+#   🔴 나머지 다섯은 strict 다 — [실측] 한 집이 package-lock.json 이 **한 줄도
 #      안 바뀌었다**(5-ㄷ 가 값으로 잰다).
 IMAGES='
 trouble|dss-trouble|dss-rf-trouble:0.5|raw|dss-rf-trouble-0.4.tar|63303168|strict
@@ -424,7 +424,7 @@ HOWMANY=1
 MIGS='
 '
 MIGS_WANT=0
-# 🔴 이번 범위의 drizzle/ 변경은 네 집 다 **0줄**이다[실측 2026-12-02].
+# 🔴 이번 범위의 drizzle/ 변경은 한 집이 **0줄**이다[실측 2026-12-02].
 MIG_DIFF_WANT=0
 # 🔵 **운영이 지금 들고 있어야 하는 수** — 개발 PC 에서는 못 잰다. 89-deploy.sh 가
 #    DB 에 물어 확인하고, **바뀌었으면 거기서 멈춘다.**
@@ -460,7 +460,7 @@ UI_MIN_FILES=4
 # ══ 🔴 바뀐 파일 수 — [실측 2026-12-02] ═══════════════════════════════
 #   열쇠|전체|src/|scripts/|drizzle/|vendor+.gitmodules|새 파일|지운 파일|괄호|대괄호|시험
 #   🔵 **지운 파일 칸만 ✗ 를 낸다** — 나머지는 ⚠️ 다(사람이 하나 더 밀 수 있다).
-#   🔵 **지움이 네 집 다 0 이다.**
+#   🔵 **지움이 한 집이 0 이다.**
 #   🔴 **RF이슈의 src/ 와 scripts/ 가 0 인 것이 맞다** — 그 집은 server.js 와 tools/ 로
 #      돈다. 🔴 **그 집의 「시험 7」은 tools/*.test.**js** 다**(.ts 가 아니다) —
 #      그래서 이 표를 읽는 쪽의 정규식이 **\.test\.(tsx?|js)$** 다.
@@ -748,7 +748,7 @@ IMP_KEEP_TEST=src/lib/domain/service-catalog.test.ts
 MODE=${1:---check}
 OUTARG=${2:-}
 if [ -n "$OUTARG" ]; then OUT=$(to_unix "$OUTARG"); else OUT="$DEV/_images-89"; fi
-# 🔴🔴 **묶음을 안 만든다** — 네 집 다 올릴 .sql 이 0건이고, 셋은 .sql 이 **이미지
+# 🔴🔴 **묶음을 안 만든다** — 한 집이 올릴 .sql 이 0건이고, 셋은 .sql 이 **이미지
 #    안**에서 돈다(A/S 만 볼륨이다). 🔴 그래도 **산출물 폴더에 옛 묶음이 섞여 있지
 #    않은지**는 잰다 — 사람이 「보낼 것이 여덟인 줄」 알고 옛 판을 올린 적이 있다.
 MIGTAR="$OUT/as-migrations.tar.gz"
@@ -759,15 +759,15 @@ case "$MODE" in
 esac
 
 printf '%s\n' "══════════════════════════════════════════════════════════════"
-printf '%s\n' " 89-build.sh — 일흔두째 배포 · 이미지 굽기 ($MODE)"
+printf '%s\n' " 89-build.sh — 여든다섯째 배포 · 이미지 굽기 ($MODE)"
 printf '%s\n' "   저장소 뿌리 : $DEV"
 printf '%s\n' "   산출물 자리 : $OUT"
-printf '%s\n' "   굽는 것     : 이미지 $HOWMANY (앱 4 + 도구 3) · 🔵 **묶음은 안 만든다**"
-printf '%s\n' "   집          : 🔴 **넷** (RF이슈 · 휴가/외근 · 개선요청 · 포털)"
-printf '%s\n' "   마이그레이션: 🔵 **0건** (휴가 5 · 포털 11 · 개선요청 4 **그대로** · RF이슈는 DB 가 없다)"
-printf '%s\n' "   서브모듈    : 🔵 dss-ui ${UI_PIN:0:8} **셋 다 그대로** (🔴 RF이슈는 .gitmodules 가 없다)"
-printf '%s\n' "   🔴🔴 **포털·개선요청의 기능 표식이 한글이다** — 1-ㄷ 절이 ✗ 면 이미지가"
-printf '%s\n' "        아니라 **검사가 깨진 것**입니다."
+printf '%s\n' "   굽는 것     : 이미지 $HOWMANY (앱 1 · 🔵 **도구 없음**) · 🔵 **묶음은 안 만든다**"
+printf '%s\n' "   집          : 🔵 **하나** (RF 이슈관리)"
+printf '%s\n' "   마이그레이션: 🔵 **0건** — 🔴 **그 집은 DB 가 아예 없습니다**(0건이 아니라 해당 없음)"
+printf '%s\n' "   서브모듈    : 🔵 **없음** (🔴 RF이슈는 .gitmodules 가 없다)"
+printf '%s\n' "   🔴🔴 **이 집의 기능 표식 하나가 한글입니다**(인수번호) — 1-ㄷ 절이 ✗ 면"
+printf '%s\n' "        이미지가 아니라 **검사가 깨진 것**입니다."
 printf '%s\n' "══════════════════════════════════════════════════════════════"
 
 # ══ 표를 읽는 길 ══════════════════════════════════════════════════════
@@ -1062,7 +1062,7 @@ else
 fi
 
 say ""
-say "── 3-ㄴ. 🔴 **이번 범위가 vendor/ 를 건드렸는가** — 네 집 다 **0줄**이어야 한다"
+say "── 3-ㄴ. 🔴 **이번 범위가 vendor/ 를 건드렸는가** — 한 집이 **0줄**이어야 한다"
 say "🔴 1 이상이면 **누가 포인터를 움직인 것**이고, 그러면 굽는 까닭과 도구 표식의"
 say "   전제가 함께 어긋납니다(5-ㄹ 이 같은 값으로 잽니다)."
 VEN_SEEN=0; VEN_OK=0
@@ -1220,7 +1220,7 @@ say "   **아무것도 안 막은** 것을 잡아낸 뒤로 생긴 규율입니�
 
 # 4-ㄷ. 🔴 **새 .sql 의 생김새** — 🔵 이번 판은 **0장**이다
 say ""
-say "── 4-ㄷ. 🔴 **새 .sql 의 생김새** — 🔵 이번 판은 **네 집 다 0장**이다"
+say "── 4-ㄷ. 🔴 **새 .sql 의 생김새** — 🔵 이번 판은 **한 집이 0장**이다"
 say "🔴 **고리 꼴을 한 글자도 안 건드렸습니다** — 71번은 두 장, 74번은 한 장이었고"
 say "   이번은 **0장**입니다. 🔴 **「0 이니 빼자」가 아닙니다** — 빼면 1건이 생기는 날"
 say "   아무도 다시 안 넣습니다. 🔵 아래가 「0장을 다 봤다」를 값으로 단언합니다."
@@ -2324,7 +2324,7 @@ while IFS= read -r row; do
       else
         printf '  ✗ 지난 판 tar 와 크기가 %s%% 다르다 — %s 에서는 그만큼이면 멈춘다\n' "$p" "$STRICT"
         printf '%s\n' "      🔵 **검사 자신을 먼저 의심하세요.** 라이브러리가 늘거나 베이스 이미지가"
-        printf '%s\n' "         바뀌면 정상적으로도 이만큼 뜁니다. 🔴 다만 이번 판은 네 집 다"
+        printf '%s\n' "         바뀌면 정상적으로도 이만큼 뜁니다. 🔴 다만 이번 판은 한 집이"
         printf '%s\n' "         package-lock.json 이 **한 줄도** 안 바뀌었습니다(5-ㄷ)."
         printf '%s\n' "      🔴🔴 **지난 판 바이트가 오래된 것이 있습니다** — RF이슈는 2026-10-28,"
         printf '%s\n' "         휴가는 2026-11-13 것입니다. 그 사이 베이스 이미지(node:24-alpine ·"
@@ -2438,7 +2438,7 @@ printf '\n%s\n' "✅ 일곱을 다 구웠습니다(묶음은 안 만듭니다). 
 printf '%s\n' "    $OUT"
 ls -1 "$OUT" 2>/dev/null | sed 's/^/      /'
 printf '\n%s\n' "══════════════════════════════════════════════════════════════"
-printf '%s\n' "🔴 **올리는 차례 — tar 일곱** (묶음은 **없다** · 양식도 **없다**)"
+printf '%s\n' "🔴 **올리는 차례 — tar **하나**** (묶음은 **없다** · 양식도 **없다**)"
 printf '%s\n' "══════════════════════════════════════════════════════════════"
 printf '%s\n' "  🔴 PowerShell 경로는 **슬래시**로 적습니다. 역슬래시는 bash·scp 가 먹습니다."
 printf '%s\n' "  🔴 **Tee-Object 로 로그를 받지 마세요** — PowerShell 이 UTF-16 으로 써서"
@@ -2458,7 +2458,7 @@ printf '%s\n' "       sudo -i"
 printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh            ← --check"
 printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --count    ← 올리기 전 수"
 printf '%s\n' ""
-printf '%s\n' "  ③ (개발 PC · PowerShell) **tar 일곱을 보낸다 — 한 줄에 하나씩**"
+printf '%s\n' "  ③ (개발 PC · PowerShell) **tar **하나**을 보낸다 — 한 줄에 하나씩**"
 printf '%s\n' "       cd \"$(printf '%s' "$OUT" | sed 's|^/c/|C:/|')\""
 SCP_SEEN=0
 while IFS= read -r r; do
@@ -2475,20 +2475,20 @@ printf '%s\n' ""
 printf '%s\n' "  ④ (NAS 터미널(SSH)) **들여놓고 → 다시 재고 → 설정을 심고 → 갈아 끼운다**"
 printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --preload"
 printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh            ← 다시 --check"
-printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --migrate  🔵 **DB 는 안 바뀐다** · 도구 셋을 간다"
-printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --env-keys 🔴 **설정 셋을 심는다**"
-printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --portal-name 🔴 **포털 DB 한 줄**"
-printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --go       ⏱ 정지 창 (앱 **넷**)"
-printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --count    ← 올린 뒤 수"
+printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --env-keys 🔴 **설정 한 줄을 심는다**"
+printf '%s\n' "       bash /volume1/dss/setup/89-deploy.sh --go       ⏱ 정지 창 (앱 **하나**)"
+printf '%s\n' "     🔵 **--migrate 와 --portal-name 은 건너뜁니다** — 도구가 0개라 --migrate 가"
+printf '%s\n' "        할 일이 없고, --portal-name 은 이 판에서 바로 나갑니다."
+printf '%s\n' "     🔵 **--count 도 건너뛰어도 됩니다** — 그 모드의 기대값이 76번 것입니다."
 printf '%s\n' "     🔴🔴 **차례가 뜻을 갖습니다:**"
-printf '%s\n' "        · **설정이 앱보다 먼저** — 토큰이 없으면 통로가 503 으로 막히고 휴가"
-printf '%s\n' "          달력에 「통로가 설정되지 않았다」가 섭니다."
-printf '%s\n' "        · **포털 DB 가 앱보다 먼저**(사용자 결정) — 어긋나 보이는 창이 짧아집니다."
-printf '%s\n' "        · **포털 앱이 맨 마지막** — 내려가 있는 동안 **일곱 사이트의 로그인이**"
-printf '%s\n' "          **멈춥니다.** 🔴 그리고 **RF 이슈관리에는 비상구가 없습니다**(팀 공용"
-printf '%s\n' "          비밀번호 길이 2026-10-21 에 걷혔습니다) — 포털이 멈추면 아무도 못 들어옵니다."
+printf '%s\n' "        · **설정이 앱보다 먼저** — 설정 파일은 **컨테이너가 뜰 때** 읽힙니다."
+printf '%s\n' "          앱을 먼저 갈면 토큰 없이 떠서 **인수번호 조회가 503** 이 되고,"
+printf '%s\n' "          그 뒤에 심어도 **다시 띄워야** 듣습니다."
+printf '%s\n' "        · 🔴 **그 토큰은 as.env 에서 옮깁니다 — 새로 만들지 마세요.**"
+printf '%s\n' "          A/S 의 문지기가 **그 한 값만** 비교해 다르면 401 로 거절합니다."
+printf '%s\n' "     🔵 **포털은 이 판에 없습니다** — 로그인은 내내 살아 있습니다."
 printf '%s\n' ""
-printf '%s\n' "🔴 **되돌리기**: --rollback 은 앱 넷을 옛 태그로 되돌립니다."
+printf '%s\n' "🔴 **되돌리기**: --rollback 은 앱 **하나**를 옛 태그로 되돌립니다."
 printf '%s\n' "   🔵 도구는 새 판 그대로 둡니다(39·41~75번과 같은 판단)."
 printf '%s\n' "   🔵 **DB 는 이번 판이 한 글자도 안 바꿉니다** — 되돌릴 것이 없습니다."
 printf '%s\n' "   🔴 **설정 줄과 포털 DB 이름은 --rollback 으로 안 돌아갑니다** — 손으로 지우세요."
