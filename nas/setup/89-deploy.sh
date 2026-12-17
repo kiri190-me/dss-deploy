@@ -517,6 +517,12 @@ LV_KEEP_KEYS_WANT=4
 # 🔴 **통로의 상태 코드로 단계를 잰다**(머리말). 404 옛판 · 503 토큰없음 · 401 토큰있음 · 200 🔴열림
 TRIPS_PATH=/api/integration/trips
 HEALTH_PATH=/api/health
+# 🔴🔴 **반대 방향의 통로** — RF이슈 → A/S. 🔵 --count 의 ⑧ 이 자격 없이 두드린다.
+#   🔴 **주소는 여기 안 적는다** — config.json 의 asApi.baseUrl 에서 읽는다(바뀐 날
+#      어긋나지 않게). 🔴 그 값에 **/api/v1 을 붙이면 안 된다** — 코드가 제가 붙인다
+#      (dss-trouble/tools/intake-lookup.js:24). 재고관리의 AS_API_BASE_URL 과 **모양이 다르다.**
+#   🔵 없는 인수번호를 쓴다 — 자격이 없어 **문지기에서 먼저 막히므로** 조회까지 안 간다.
+AS_PROBE_PATH=/api/v1/intakes/__dss_probe_no_such__
 
 # ══ 🔴🔴 **포털 DB 한 줄** — 코드로 안 바뀌는 자리 ═══════════════════
 #   🔴 메뉴바·앱 런처에 뜨는 이름은 **코드가 아니라 포털 DB 의 clients.name** 에서
@@ -1617,7 +1623,7 @@ effect_counts() {
   say "🔴🔴 **②(통로 상태 코드)는 이 배포의 목적물 자체입니다** — 404 → 401 로"
   say "   바뀌는 것이 **성공의 증거**입니다."
 
-  local tn tj lr lh ir cn nm pc c pt
+  local tn tj lr lh ir cn nm pc c pt AS_URL
   # ── ① 🔴 RF이슈의 출장 줄 — **DB 가 아니라 볼륨의 JSON 파일**이다
   say ""
   say "── ① 🔴 **RF이슈의 출장 줄** (🔵 DB 가 아니라 $TRIPS_JSON 이다)"
@@ -1655,9 +1661,11 @@ effect_counts() {
 
   # ── ② 🔴🔴 통로의 상태 코드 — **이 배포의 목적물 자체**
   say ""
-  say "── ② 🔴🔴 **통로의 상태 코드** (휴가 상자 → RF이슈 상자 · 자격 없이)"
-  say "🔴 **404 → 401 로 바뀌는 것이 성공의 증거**입니다. 503 이면 토큰이 안 심긴 것이고,"
-  say "   **200 이면 멈춰야 합니다**(자격 없이 거래처가 나갑니다)."
+  say "── ② 🔵 **휴가 → RF이슈 통로의 상태 코드** (자격 없이 · 🔴 76번이 연 길이다)"
+  say "🔴🔴 **이 판의 목적물이 아닙니다** — 76번(일흔두째)의 통로이고, 여기서는"
+  say "   **새 이미지로 갈면서 그 길이 안 깨졌는지**를 봅니다. 🔵 **401 그대로**가 맞습니다."
+  say "   🔵 이 판의 목적물은 **방향이 반대인 RF이슈 → A/S** 이고 ⑧ 이 봅니다."
+  say "🔴 503 이면 토큰이 안 심긴 것이고, **200 이면 멈춰야 합니다**(자격 없이 나갑니다)."
   pc=$(trips_probe_env "$LEAVE_APP_CN" "$TRIPS_BASE_URL$TRIPS_PATH")
   printf '      %s%s → %s\n' "$TRIPS_BASE_URL" "$TRIPS_PATH" "${pc:-못 읽음}"
   case "${pc:-}" in
@@ -1696,8 +1704,10 @@ effect_counts() {
 
   # ── ⑤ 🔴🔴 포털 DB 의 clients — **이 배포가 바꾸는 유일한 DB 자리**
   say ""
-  say "── ⑤ 🔴🔴 **포털 DB 의 clients** — 이 배포가 바꾸는 **유일한 DB 자리**"
-  say "🔴 메뉴바·앱 런처의 이름은 **여기**에서 나옵니다. --portal-name 이 고칩니다."
+  say "── ⑤ 🔵 **포털 DB 의 clients** (🔴 이 판은 한 글자도 안 바꾼다)"
+  say "🔴🔴 **이 판은 --portal-name 이 바로 나갑니다** — 76번에서는 여기가 「이 배포가"
+  say "   바꾸는 유일한 DB 자리」였지만, 이 판은 **DB 를 아예 안 건드립니다.**"
+  say "   🔵 그래서 **전과 뒤가 같아야** 맞습니다 — 달라지면 다른 판이 고친 것입니다."
   cn=$(pgn "$PORTAL_BOX" "$PORTAL_DB" "select count(*) from $PORTAL_TABLE")
   nm=$(pgtxt "$PORTAL_BOX" "$PORTAL_DB" "select name from $PORTAL_TABLE where client_id = '$PORTAL_CLIENT'")
   printf '      clients 전체 %s줄 · %s 의 이름 [%s]\n' "${cn:-?}" "$PORTAL_CLIENT" "${nm:-못 읽음}"
@@ -1719,7 +1729,7 @@ effect_counts() {
 
   # ── ⑥ 🔴 네 집이 답하는가
   say ""
-  say "── ⑥ 🔴 **네 집이 답하는가**"
+  say "── ⑥ 🔴 **올라가는 집이 답하는가** (🔵 이 판은 한 집이다)"
   CNT_SITE=0; CNT_OKS=0
   while IFS= read -r r; do
     [ -n "$r" ] || continue
@@ -1733,7 +1743,7 @@ $(rows_of "$SITES")
 ENDCNTSITE
   say "본 집 ${CNT_SITE} · 답하는 집 ${CNT_OKS} (기대 $SITES_WANT · $SITES_WANT)"
   [ "$CNT_SITE" = "$SITES_WANT" ] && [ "$CNT_OKS" = "$SITES_WANT" ] \
-    && ok "네 집이 다 답한다 (3xx 는 로그인으로 보내는 것이다)" \
+    && ok "올라가는 집이 다 답한다 (3xx 는 로그인으로 보내는 것이다)" \
     || bad "본 집 ${CNT_SITE} · 답하는 집 ${CNT_OKS} 다 — ${SITES_WANT} 을 기대했다"
 
   # ── ⑦ 🔵 뒷걸음 — 지난 판들이 올린 표가 아직 도는가
@@ -1749,6 +1759,48 @@ ENDCNTSITE
 $(rows_of "$KEEP_TABLES")
 ENDCNTKT
   say "   🔵 **줄 수가 0 이어도 정상입니다** — 위임을 아직 아무도 안 맡겼을 수 있습니다."
+
+  # ── ⑧ 🔴🔴 **이 판의 목적물** — RF이슈 → A/S 의 인수번호 통로
+  #   🔴🔴 **76번에는 이 절이 없었다.** 거기의 통로는 휴가 → RF이슈 한 방향뿐이라
+  #      ② 하나로 족했다. 이 판은 **방향이 반대인 두 번째 통로**를 열었는데,
+  #      그것을 재는 자리가 --count 에 **없어서 ✓ 가 가득한 채로 목적물을 안 봤다.**
+  #   🔵 [[two-way-integration-has-a-backward-direction]] 과 같은 결이다.
+  #   🔴 **✗ 를 내지 않는다** — --count 는 세기만 하는 모드이고, 이 길은 **사내 DNS·
+  #      인증서·프록시**를 타므로 ERR 가 「검사 탓」일 확률이 높다. 값만 적어 둔다.
+  #   🔴 **주소를 박지 않는다** — config.json 에서 읽는다(바뀐 날 어긋나지 않게).
+  #   🔴 **-e U= 로 넘긴다** — 안 넘기면 get(undefined) 가 던져 **늘 ERR** 가 되고,
+  #      그것이 「길이 막혔다」처럼 보여 아무도 안 잡는다(① 에서 배운 것).
+  say ""
+  say "── ⑧ 🔴🔴 **RF이슈 → A/S 의 인수번호 통로** (🔴 **이 판의 목적물**)"
+  say "🔴 ② 와 **방향이 반대입니다** — ② 는 휴가 → RF이슈(76번), 여기는 RF이슈 → A/S."
+  say "   🔴 **토큰도 서로 다릅니다** — 이쪽은 as.env 에서 옮긴 AS_API_TOKEN 입니다."
+  say "🔴 **자격을 안 붙입니다** — 비밀값을 한 글자도 안 씁니다. 상태 코드만 봅니다."
+  say "🔵 **이 절은 ✗ 를 내지 않습니다** — 사내 DNS·인증서를 타므로 ERR 가 **검사 탓**일"
+  say "   확률이 높습니다. 화면에서 인수번호 조회가 되면 그쪽을 믿으세요."
+  AS_URL=$("$DOCKER" exec "$TROUBLE_APP_CN" node -e 'try{var c=require("/app/data/config.json");process.stdout.write(String((c.asApi&&c.asApi.baseUrl)||""))}catch(e){process.stdout.write("")}' </dev/null 2>/dev/null | tr -d ' \r')
+  if [ -z "${AS_URL:-}" ]; then
+    hm "config.json 에 **asApi.baseUrl 이 없습니다** — 그러면 그 기능이 조용히 꺼져 있습니다"
+    say "      🔴 사람이 넣어야 합니다 — 이 스크립트는 그 값을 안 심습니다."
+  else
+    printf '      주소: %s%s  (🔵 비밀이 아니라 그대로 찍습니다)\n' "$AS_URL" "$AS_PROBE_PATH"
+    pt=$("$DOCKER" exec -e U="$AS_URL$AS_PROBE_PATH" "$TROUBLE_APP_CN" node -e '
+var r = require("https").get(process.env.U, function (s) { console.log(s.statusCode); s.resume(); process.exit(0); });
+r.on("error", function () { console.log("ERR"); process.exit(0); });
+r.setTimeout(8000, function () { r.destroy(); console.log("TIMEOUT"); process.exit(0); });
+' </dev/null 2>/dev/null | tr -d ' \r' | head -1)
+    printf '      자격 없이 두드린 상태 코드: %s\n' "${pt:-못 읽음}"
+    case "${pt:-}" in
+      401) ok "🟢 **401 — A/S 의 문지기가 살아 있다** (자격 없이는 한 줄도 안 나간다)" ;;
+      503) hm "**503 — A/S 쪽 AS_API_TOKEN 이 비어 있습니다**(그 집의 문이 닫혀 있다)"
+           say "      🔴 그러면 이슈관리에서도 **「연결이 설정되지 않았습니다」**가 뜹니다." ;;
+      404) hm "**404 — 그 통로가 A/S 에 없습니다**(A/S 가 옛 판이거나 경로가 다릅니다)"
+           say "      🔴 asApi.baseUrl 에 **/api/v1 을 붙이면 안 됩니다** — 코드가 제가 붙입니다." ;;
+      200) bad "🔴🔴 **200 이다 — 자격 없이 열려 있다.** 멈추고 즉시 알리세요"; doubt ;;
+      ERR|TIMEOUT|"") say "      🔵 **${pt:-못 읽음} — 길을 못 탔습니다.** 사내 DNS·인증서·프록시 쪽입니다."
+           say "         🔴 **배포 실패로 읽지 마세요** — 화면에서 인수번호 조회가 되면 그쪽이 맞습니다." ;;
+      *)   hm "상태 코드가 ${pt} 입니다 — 401·503·404 중 하나를 기대했습니다" ;;
+    esac
+  fi
 }
 
 if [ "$MODE" = "--count" ]; then
@@ -1756,10 +1808,14 @@ if [ "$MODE" = "--count" ]; then
   printf '\n%s\n' "────────────────────────────────────────────────────────────"
   printf '  ✓ %s   ✗ %s   ? %s\n' "$PASS" "$FAIL" "$UNK"
   printf '%s\n' "🔵 --count 는 **아무것도 안 바꿉니다.** 올리기 전과 뒤에 한 번씩 돌려 맞대세요."
-  printf '%s\n' "   🔴 **바뀌어야 하는 것은 둘뿐입니다:**"
-  printf '%s\n' "        ② 통로 상태 코드  404 → **401**  ← 이 배포의 목적물 자체"
-  printf '%s\n' "        ⑤ 포털 clients 이름  [$PORTAL_NAME_OLD] → [$PORTAL_NAME_NEW]"
+  printf '%s\n' "   🔴🔴 **이 판은 바뀌는 수가 하나도 없습니다** — DB 를 한 글자도 안 바꾸고"
+  printf '%s\n' "      포털 이름도 안 고칩니다. 🔵 **①~⑦ 이 전과 같으면 그것이 맞는 결과**입니다."
+  printf '%s\n' "      (76번은 ②와 ⑤ 둘이 바뀌는 판이었습니다 — 그 문구를 걷었습니다.)"
+  printf '%s\n' "   🔴 **달라지는 것은 ⑧ 하나입니다** — RF이슈 → A/S 통로가 **이 판의 목적물**이고,"
+  printf '%s\n' "      올린 뒤에 **401**(A/S 의 문지기가 살아 있다)이 나와야 합니다."
+  printf '%s\n' "      🔵 ⑧ 이 ERR·TIMEOUT 이어도 **✗ 가 아닙니다** — 사내 DNS·인증서 쪽입니다."
   printf '%s\n' "   🔵 ①·③·④ 는 **사람이 쓰기 시작하면 늡니다** — 사고가 아닙니다."
+  printf '%s\n' "   🔵 ② 는 **401 그대로**여야 합니다 — 76번이 연 길이고 이 판은 안 건드립니다."
   printf '%s\n' "   🔵 ⑦ 은 **지난 판들이 올린 것을 보는 자리**입니다 — 2절이 판정합니다."
   printf '%s\n' "   🔴 **75번의 ⓪~㉓(A/S·재고 스물넷)이 여기 없습니다** — 그 집들이 이번 범위에"
   printf '%s\n' "      한 줄도 없기 때문입니다. 🔴 **A/S 를 다시 올리는 판에서는 75-deploy.sh 에서**"
@@ -1773,19 +1829,21 @@ if [ "$MODE" = "--check" ]; then
   printf '  ✓ %s   ✗ %s   ? %s   · 단계 %s · DB %s · 안 바뀌는 셋 %s\n' \
     "$PASS" "$FAIL" "$UNK" "$PHASE" "${DBPHASE:-?}" "$DBKEEP"
   printf '\n%s\n' "🔵 --check 는 **아무것도 안 바꿨습니다.**"
-  printf '%s\n' "   다음: tar **하나**을 보낸 뒤"
-  printf '%s\n' "         --preload → --check → --migrate → **--env-keys** → **--portal-name**"
-  printf '%s\n' "         → --go → --count"
-  printf '%s\n' "   🔴🔴 **차례가 뜻을 갖습니다:**"
-  printf '%s\n' "      · **설정이 앱보다 먼저** — 설정 파일은 **컨테이너가 뜰 때** 읽힙니다."
-  printf '%s\n' "        앱을 먼저 갈면 토큰 없이 떠서 통로가 **503** 이 되고, 그 뒤에 심어도"
-  printf '%s\n' "        **다시 띄워야** 듣습니다."
-  printf '%s\n' "      · **포털 DB 가 앱보다 먼저**(2026-12-02 사용자 결정) — 어긋나 보이는 창이 짧습니다."
-  printf '%s\n' "      · **포털 앱이 맨 마지막** — 내려가 있는 동안 **일곱 사이트의 로그인이 멈춥니다.**"
-  printf '%s\n' "        🔴 **RF 이슈관리에는 비상구가 없습니다** — 포털이 멈추면 아무도 못 들어옵니다."
+  printf '%s\n' "   다음: tar **하나**를 보낸 뒤"
+  printf '%s\n' "         --preload → --check → **--env-keys** → --go"
+  printf '%s\n' "   🔵 **--migrate 와 --portal-name 은 건너뜁니다** — 도구가 0개라 --migrate 가"
+  printf '%s\n' "      할 일이 없고, --portal-name 은 이 판에서 바로 나갑니다."
+  printf '%s\n' "   🔵 **--count 도 건너뛰어도 됩니다** — 이 판은 바뀌는 수가 하나도 없고,"
+  printf '%s\n' "      목적물은 --go 의 7-ㄹ 이 **통로를 두드려** 바로 봅니다."
+  printf '%s\n' "   🔴🔴 **차례가 뜻을 갖습니다 — 설정이 앱보다 먼저입니다:**"
+  printf '%s\n' "      · 설정 파일은 **컨테이너가 뜰 때** 읽힙니다. 앱을 먼저 갈면 토큰 없이"
+  printf '%s\n' "        떠서 **인수번호 조회가 503** 이 되고, 그 뒤에 심어도 **다시 띄워야** 듣습니다."
+  printf '%s\n' "      · 🔴 **그 토큰은 as.env 에서 옮깁니다 — 새로 만들지 마세요.**"
+  printf '%s\n' "        A/S 의 문지기가 **그 한 값만** 비교해 다르면 **401 로 거절**합니다."
+  printf '%s\n' "   🔵 **포털은 이 판에 없습니다** — 로그인은 내내 살아 있습니다."
   printf '%s\n' "   🔵 **묶음도 양식도 없습니다** — 이번 범위에 A/S 가 없습니다."
-  printf '%s\n' "   🔴 ✗ 가 났으면 **검사가 틀렸나를 먼저 보세요** — 특히 1-ㅂ(한글 경계)가"
-  printf '%s\n' "      ✗ 면 포털·개선요청의 표식이 **한꺼번에 거짓**이 됩니다."
+  printf '%s\n' "   🔴 ✗ 가 났으면 **검사가 틀렸나를 먼저 보세요** — 이 판에서 난 ✗ 는"
+  printf '%s\n' "      **셋 다 스크립트 결함**이었고 구운 이미지는 처음부터 맞았습니다."
   [ "$FAIL" = "0" ] && [ "$UNK" = "0" ] && exit 0
   exit 1
 fi
